@@ -72,29 +72,28 @@
     font-size: min(47vh, 360px); font-size: 46vh;
     line-height: 1; font-weight: 500; letter-spacing: -0.07em;
     font-variant-numeric: lining-nums;
-  }
   .number span {
   display: block;
   -webkit-transform: translateY(0.05em) scaleX(.82);
   transform: translateY(0.05em) scaleX(.82);
-  }
-  .top-half .number { top: 0; }
-  .bottom-half {
-    position: absolute; z-index: 2; bottom: 0; left: 0; right: 0; height: 50%;
-    overflow: hidden; background: #f7f7f5;
-  }
-  .bottom-half .number { top: 0; }
-  .flap {
-    position: absolute; z-index: 7; top: 0; left: 0; right: 0; height: 50%;
-    overflow: hidden; background: #f7f7f5;
-    -webkit-transform-origin: bottom; transform-origin: bottom;
-    -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  }
-  .flap .number { top: 0; }
-  .flap.go {
-    -webkit-animation: flip .42s ease-in forwards;
-    animation: flip .42s ease-in forwards;
-  }
+}
+.top-half .number { top: 0; }
+.bottom-half {
+  position: absolute; z-index: 2; bottom: 0; left: 0; right: 0; height: 50%;
+  overflow: hidden; background: #f7f7f5;
+}
+.bottom-half .number { top: -100%; }
+.flap {
+  position: absolute; z-index: 7; top: 0; left: 0; right: 0; height: 50%;
+  overflow: hidden; background: #f7f7f5;
+  -webkit-transform-origin: bottom; transform-origin: bottom;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.flap .number { top: 0; }
+.flap.go {
+  -webkit-animation: flip .42s ease-in forwards;
+  animation: flip .42s ease-in forwards;
+}
   @-webkit-keyframes flip {
     0% { -webkit-transform: rotateX(0deg); }
     100% { -webkit-transform: rotateX(-90deg); }
