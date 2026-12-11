@@ -73,12 +73,10 @@
     line-height: 1; font-weight: 500; letter-spacing: -0.07em;
     font-variant-numeric: lining-nums;
   }
-  .number span { display: block; -webkit-transform: scaleX(.82); transform: scaleX(.82); }
-  .top-half {
-    position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 50%;
-    overflow: hidden; background: #f7f7f5;
-    -webkit-transform-origin: bottom; transform-origin: bottom;
-    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  .number span {
+  display: block;
+  -webkit-transform: translateY(0.05em) scaleX(.82);
+  transform: translateY(0.05em) scaleX(.82);
   }
   .top-half .number { top: 0; }
   .bottom-half {
