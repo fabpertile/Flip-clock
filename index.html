@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html manifest="clock.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Flip Clock">
+<meta name="format-detection" content="telephone=no">
+<title>Flip Clock</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #000; color: #fff;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  }
+  #stage {
+    width: 100%; height: 100%;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    padding: 5vh 4vw;
+  }
+  #clock {
+    width: 100%; max-width: 1120px;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    gap: 1.5vw;
+  }
+  .digit {
+    position: relative;
+    width: 19%; max-width: 205px;
+    height: min(55vh, 430px);
+    height: 55vh;
+    max-height: 430px;
+    min-height: 170px;
+    background: #f7f7f5;
+    color: #050505;
+    border-radius: 9px;
+    margin: 0 .65vw;
+    box-shadow: 0 3px 0 #777, 0 8px 18px rgba(0,0,0,.45);
+    overflow: hidden;
+    -webkit-perspective: 900px;
+    perspective: 900px;
+  }
+  .digit:before {
+    content: ""; position: absolute; z-index: 5; left: 0; right: 0; top: 50%;
+    height: 3px; margin-top: -1px; background: #050505;
+    box-shadow: 0 1px 1px rgba(255,255,255,.25);
+  }
+  .digit:after {
+    content: ""; position: absolute; z-index: 6; left: -3px; right: -3px; top: 49.2%;
+    height: 8px; border-left: 4px solid #777; border-right: 4px solid #777;
+    pointer-events: none;
+  }
+  .number {
+    position: absolute; left: 0; width: 100%; height: 100%;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: min(47vh, 360px); font-size: 46vh;
+    line-height: 1; font-weight: 500; letter-spacing: -0.07em;
+    font-variant-numeric: lining-nums;
+  }
+  .number span { display: block; -webkit-transform: scaleX(.82); transform: scaleX(.82); }
+  .top-half {
+    position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 50%;
+    overflow: hidden; background: #f7f7f5;
+    -webkit-transform-origin: bottom; transform-origin: bottom;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  }
+  .top-half .number { top: 0; }
+  .bottom-half {
+    position: absolute; z-index: 2; bottom: 0; left: 0; right: 0; height: 50%;
+    overflow: hidden; background: #f7f7f5;
+  }
+  .bottom-half .number { top: -100%; }
+  .flap {
+    position: absolute; z-index: 7; top: 0; left: 0; right: 0; height: 50%;
+    overflow: hidden; background: #f7f7f5;
+    -webkit-transform-origin: bottom; transform-origin: bottom;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  }
+  .flap .number { top: 0; }
+  .flap.go {
+    -webkit-animation: flip .42s ease-in forwards;
+    animation: flip .42s ease-in forwards;
+  }
+  @-webkit-keyframes flip {
+    0% { -webkit-transform: rotateX(0deg); }
+    100% { -webkit-transform: rotateX(-90deg); }
+  }
+  @keyframes flip {
+    0% { transform: rotateX(0deg); }
+    100% { transform: rotateX(-90deg); }
+  }
+  #colon {
+    width: 5%; max-width: 54px; min-width: 20px; height: 55vh; max-height: 430px; min-height: 170px;
+    position: relative; display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    gap: 8vh;
+  }
+  #colon i { margin: 3.5vh 0; }
+  #colon i { display: block; width: 1.35vw; height: 1.35vw; min-width: 9px; min-height: 9px;
+    max-width: 18px; max-height: 18px; border-radius: 50%; background: #f7f7f5; }
+  #date {
+    margin-top: 5.5vh; text-align: center; color: #f4f4f2;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 300; text-transform: uppercase;
+    letter-spacing: .34em; line-height: 1.7;
+    font-size: clamp(13px, 2.2vw, 25px);
+    font-size: 2.2vw;
+  }
+  #weekday, #calendar-date { white-space: nowrap; }
+  @media (orientation: portrait) {
+    #stage { padding: 4vh 3vw; }
+    #clock { max-width: 94vw; gap: 1vw; }
+    .digit { margin: 0 .35vw; }
+    .digit { width: 21%; height: 34vh; min-height: 135px; }
+    .number { font-size: 30vh; }
+    #colon { height: 34vh; min-height: 135px; gap: 5vh; }
+    #date { margin-top: 5vh; font-size: 3.2vw; letter-spacing: .25em; }
+  }
+  @media (max-height: 500px) {
+    #stage { padding-top: 2vh; padding-bottom: 2vh; }
+    .digit, #colon { height: 64vh; min-height: 100px; }
+    .number { font-size: 54vh; }
+    #date { margin-top: 3vh; font-size: 2.1vw; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="clock" aria-label="Current time">
+    <div class="digit" id="d0"><div class="bottom-half"><div class="number"><span>1</span></div></div><div class="top-half"><div class="number"><span>1</span></div></div></div>
+    <div class="digit" id="d1"><div class="bottom-half"><div class="number"><span>2</span></div></div><div class="top-half"><div class="number"><span>2</span></div></div></div>
+    <div id="colon"><i></i><i></i></div>
+    <div class="digit" id="d2"><div class="bottom-half"><div class="number"><span>0</span></div></div><div class="top-half"><div class="number"><span>0</span></div></div></div>
+    <div class="digit" id="d3"><div class="bottom-half"><div class="number"><span>0</span></div></div><div class="top-half"><div class="number"><span>0</span></div></div></div>
+  </div>
+  <div id="date"><div id="weekday">MONDAY</div><div id="calendar-date">DECEMBER 11</div></div>
+</div>
+<script>
+(function () {
+  var ids = ["d0","d1","d2","d3"], previous = ["","","",""];
+  function setDigit(el, value, animate) {
+    var top = el.querySelector(".top-half .number span");
+    var bottom = el.querySelector(".bottom-half .number span");
+    var flap = el.querySelector(".flap");
+    var old = top.textContent;
+    if (old === value) return;
+    if (flap) el.removeChild(flap);
+    bottom.textContent = value;
+    if (animate) {
+      var f = document.createElement("div");
+      f.className = "flap";
+      var n = document.createElement("div");
+      n.className = "number";
+      var s = document.createElement("span");
+      s.textContent = old;
+      n.appendChild(s); f.appendChild(n); el.appendChild(f);
+      f.offsetHeight;
+      f.className = "flap go";
+      (function (node, target, parent) {
+        node.addEventListener("webkitAnimationEnd", function () {
+          parent.querySelector(".top-half .number span").textContent = target;
+          if (node.parentNode) node.parentNode.removeChild(node);
+        });
+        node.addEventListener("animationend", function () {
+          parent.querySelector(".top-half .number span").textContent = target;
+          if (node.parentNode) node.parentNode.removeChild(node);
+        });
+      })(f, value, el);
+    } else {
+      top.textContent = value;
+    }
+  }
+  function tick() {
+    var now = new Date();
+    var h = now.getHours() % 12;
+    if (h === 0) h = 12;
+    var time = ("0" + h).slice(-2) + ("0" + now.getMinutes()).slice(-2);
+    for (var i=0; i<4; i++) {
+      var v = time.charAt(i);
+      setDigit(document.getElementById(ids[i]), v, previous[i] !== "" && previous[i] !== v);
+      previous[i] = v;
+    }
+    var days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+    var months = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+    document.getElementById("weekday").textContent = days[now.getDay()];
+    document.getElementById("calendar-date").textContent = months[now.getMonth()] + " " + now.getDate();
+  }
+  tick();
+  window.setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+  window.addEventListener("pageshow", tick);
+})();
+</script>
+</body>
+</html>
