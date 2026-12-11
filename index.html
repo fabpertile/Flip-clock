@@ -9,178 +9,133 @@
 <meta name="format-detection" content="telephone=no">
 <title>Flip Clock</title>
 <style>
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; width: 100%; height: 100%; overflow: hidden;
-    background: #000; color: #fff;
-    -webkit-user-select: none; user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    display: -webkit-box; display: -webkit-flex; display: flex;
-    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
-    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
-  }
-  #stage {
-    width: 100%; height: 100%;
-    display: -webkit-box; display: -webkit-flex; display: flex;
-    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
-    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
-    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
-    padding: 5vh 4vw;
-  }
-  #clock {
-    width: 100%; max-width: 1120px;
-    display: -webkit-box; display: -webkit-flex; display: flex;
-    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
-    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
-    gap: 1.5vw;
-  }
-  .digit {
-    position: relative;
-    width: 19%; max-width: 205px;
-    height: min(55vh, 430px);
-    height: 55vh;
-    max-height: 430px;
-    min-height: 170px;
-    background: #f7f7f5;
-    color: #050505;
-    border-radius: 9px;
-    margin: 0 .65vw;
-    box-shadow: 0 3px 0 #777, 0 8px 18px rgba(0,0,0,.45);
-    overflow: hidden;
-    -webkit-perspective: 900px;
-    perspective: 900px;
-  }
-  .digit:before {
-    content: ""; position: absolute; z-index: 5; left: 0; right: 0; top: 50%;
-    height: 3px; margin-top: -1px; background: #050505;
-    box-shadow: 0 1px 1px rgba(255,255,255,.25);
-  }
-  .digit:after {
-    content: ""; position: absolute; z-index: 6; left: -3px; right: -3px; top: 49.2%;
-    height: 8px; border-left: 4px solid #777; border-right: 4px solid #777;
-    pointer-events: none;
-  }
-  .number {
-    position: absolute; left: 0; width: 100%; height: 100%;
-    display: -webkit-box; display: -webkit-flex; display: flex;
-    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
-    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: min(47vh, 360px); font-size: 46vh;
-    line-height: 1; font-weight: 500; letter-spacing: -0.07em;
-    font-variant-numeric: lining-nums;
-
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden;
+  background: #000; color: #fff;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+}
+#stage {
+  width: 100%; height: 100%;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  padding: 5vh 4vw;
+}
+#clock {
+  width: 100%; max-width: 1120px;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+}
+.digit {
+  position: relative;
+  width: 19%; max-width: 205px;
+  height: 55vh; max-height: 430px; min-height: 170px;
+  background: #f7f7f5; color: #050505;
+  border-radius: 9px;
+  margin: 0 .65vw;
+  box-shadow: 0 3px 0 #777, 0 8px 18px rgba(0,0,0,.45);
+  overflow: hidden;
+  -webkit-perspective: 900px; perspective: 900px;
+}
+.digit:before {
+  content: ""; position: absolute; z-index: 5; left: 0; right: 0; top: 50%;
+  height: 3px; margin-top: -1px; background: #050505;
+  box-shadow: 0 1px 1px rgba(255,255,255,.25);
+}
+.digit:after {
+  content: ""; position: absolute; z-index: 6; left: -3px; right: -3px; top: 49.2%;
+  height: 8px; border-left: 4px solid #777; border-right: 4px solid #777;
+  pointer-events: none;
+}
+.number {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 46vh; line-height: 1; font-weight: 500; letter-spacing: -0.07em;
+  font-variant-numeric: lining-nums;
+}
 .number span {
   display: block;
-  -webkit-transform: scaleX(.82);
-  transform: scaleX(.82);
+  -webkit-transform: scaleX(.82); transform: scaleX(.82);
 }
-
 .top-half {
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  overflow: hidden;
-  background: #f7f7f5;
-  -webkit-transform-origin: bottom;
-  transform-origin: bottom;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 50%;
+  overflow: hidden; background: #f7f7f5;
+  -webkit-transform-origin: bottom; transform-origin: bottom;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-
-.top-half .number {
-  top: 0;
-  height: 200%;
-}
-
+.top-half .number { top: 0; height: 200%; }
 .bottom-half {
-  position: absolute;
-  z-index: 2;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  overflow: hidden;
-  background: #f7f7f5;
+  position: absolute; z-index: 2; bottom: 0; left: 0; right: 0; height: 50%;
+  overflow: hidden; background: #f7f7f5;
 }
-
-.bottom-half .number {
-  top: -100%;
-  height: 200%;
-}
-
+.bottom-half .number { top: -100%; height: 200%; }
 .flap {
-  position: absolute;
-  z-index: 7;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  overflow: hidden;
-  background: #f7f7f5;
-  -webkit-transform-origin: bottom;
-  transform-origin: bottom;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  position: absolute; z-index: 7; top: 0; left: 0; right: 0; height: 50%;
+  overflow: hidden; background: #f7f7f5;
+  -webkit-transform-origin: bottom; transform-origin: bottom;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-
-.flap .number {
-  top: 0;
-  height: 200%;
-}
-
+.flap .number { top: 0; height: 200%; }
+.flap.go {
   -webkit-animation: flip .42s ease-in forwards;
   animation: flip .42s ease-in forwards;
 }
-  @-webkit-keyframes flip {
-    0% { -webkit-transform: rotateX(0deg); }
-    100% { -webkit-transform: rotateX(-90deg); }
-  }
-  @keyframes flip {
-    0% { transform: rotateX(0deg); }
-    100% { transform: rotateX(-90deg); }
-  }
-  #colon {
-    width: 5%; max-width: 54px; min-width: 20px; height: 55vh; max-height: 430px; min-height: 170px;
-    position: relative; display: -webkit-box; display: -webkit-flex; display: flex;
-    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
-    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
-    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
-    gap: 8vh;
-  }
-  #colon i { margin: 3.5vh 0; }
-  #colon i { display: block; width: 1.35vw; height: 1.35vw; min-width: 9px; min-height: 9px;
-    max-width: 18px; max-height: 18px; border-radius: 50%; background: #f7f7f5; }
-  #date {
-    margin-top: 5.5vh; text-align: center; color: #f4f4f2;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-weight: 300; text-transform: uppercase;
-    letter-spacing: .34em; line-height: 1.7;
-    font-size: clamp(13px, 2.2vw, 25px);
-    font-size: 2.2vw;
-  }
-  #weekday, #calendar-date { white-space: nowrap; }
-  @media (orientation: portrait) {
-    #stage { padding: 4vh 3vw; }
-    #clock { max-width: 94vw; gap: 1vw; }
-    .digit { margin: 0 .35vw; }
-    .digit { width: 21%; height: 34vh; min-height: 135px; }
-    .number { font-size: 30vh; }
-    #colon { height: 34vh; min-height: 135px; gap: 5vh; }
-    #date { margin-top: 5vh; font-size: 3.2vw; letter-spacing: .25em; }
-  }
-  @media (max-height: 500px) {
-    #stage { padding-top: 2vh; padding-bottom: 2vh; }
-    .digit, #colon { height: 64vh; min-height: 100px; }
-    .number { font-size: 54vh; }
-    #date { margin-top: 3vh; font-size: 2.1vw; }
-  }
+@-webkit-keyframes flip {
+  0% { -webkit-transform: rotateX(0deg); }
+  100% { -webkit-transform: rotateX(-90deg); }
+}
+@keyframes flip {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+#colon {
+  width: 5%; max-width: 54px; min-width: 20px;
+  height: 55vh; max-height: 430px; min-height: 170px;
+  position: relative; display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+}
+#colon i {
+  display: block; width: 1.35vw; height: 1.35vw; min-width: 9px; min-height: 9px;
+  max-width: 18px; max-height: 18px; border-radius: 50%; background: #f7f7f5;
+  margin: 3.5vh 0;
+}
+#date {
+  width: 100%; margin-top: 9vh; text-align: center; color: #f4f4f2;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 300; text-transform: uppercase;
+  letter-spacing: .34em; line-height: 1.7; font-size: 2.2vw;
+}
+#weekday, #calendar-date { white-space: nowrap; }
+@media (orientation: portrait) {
+  #stage { padding: 4vh 3vw; }
+  #clock { max-width: 94vw; }
+  .digit { margin: 0 .35vw; width: 21%; height: 34vh; min-height: 135px; }
+  .number { font-size: 30vh; }
+  #colon { height: 34vh; min-height: 135px; }
+  #colon i { margin: 2.5vh 0; }
+  #date { margin-top: 7vh; font-size: 3.2vw; letter-spacing: .25em; }
+}
+@media (max-height: 500px) {
+  #stage { padding-top: 2vh; padding-bottom: 2vh; }
+  .digit, #colon { height: 64vh; min-height: 100px; }
+  .number { font-size: 54vh; }
+  #date { margin-top: 3vh; font-size: 2.1vw; }
+}
 </style>
 </head>
 <body>
